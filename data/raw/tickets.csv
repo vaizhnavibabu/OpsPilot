@@ -1,0 +1,25 @@
+ticket_id,text,intent,escalation
+T001,"I forgot my password and cannot login",access,0
+T002,"I cannot sign into my account",access,0
+T003,"How can I reset my password",access,0
+T004,"My invoice is missing",billing,0
+T005,"Where can I download my invoice",billing,0
+T006,"I need a copy of my billing invoice",billing,0
+T007,"My payment failed",payment_failure,0
+T008,"My card payment was declined",payment_failure,0
+T009,"The payment did not go through",payment_failure,0
+T010,"I want a refund for my subscription",refund,1
+T011,"Please refund my annual subscription",refund,1
+T012,"I need my subscription payment refunded",refund,1
+T013,"Our production system is completely down",outage,1
+T014,"The service is unavailable for our team",outage,1
+T015,"Production is experiencing a major outage",outage,1
+T016,"How do I upgrade my subscription",subscription,0
+T017,"I want to change my subscription plan",subscription,0
+T018,"Can I upgrade my current plan",subscription,0
+T019,"I think someone accessed my account",security,1
+T020,"There is suspicious activity on my account",security,1
+T021,"I believe my account has been compromised",security,1
+T022,"What are the API rate limits",api,0
+T023,"How many API requests can I make",api,0
+T024,"What is the API request limit",api,0
