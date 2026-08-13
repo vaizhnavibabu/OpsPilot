@@ -3,16 +3,18 @@ import joblib
 
 MODEL_PATH = Path("artifacts/escalation_model.joblib")
 
-def predict(text: str) -> int:
+def predict_with_probability(text: str):
     model = joblib.load(MODEL_PATH)
-    prediction = model.predict([text])[0]
-    return int(prediction)
+    prediction = int(model.predict([text])[0])
+    probability = float(model.predict_proba([text])[0][1])
+    return prediction, probability
 
 def main():
     ticket = "Our production system is completely down"
-    result = predict(ticket)
+    prediction, probability = predict_with_probability(ticket)
     print("Ticket:", ticket)
-    print("Escalation:", result)
+    print("Escalation:", prediction)
+    print("Escalation probability:", round(probability, 3))
 
 if __name__ == "__main__":
     main()
