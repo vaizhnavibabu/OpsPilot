@@ -1,16 +1,22 @@
 from pathlib import Path
 
+import numpy as np
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 
 
 KNOWLEDGE_DIR = Path("data/raw/knowledge")
 
+MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+
 
 class KnowledgeRetriever:
     def __init__(self):
+        print("Loading embedding model...")
+
         self.model = SentenceTransformer(
-            "sentence-transformers/all-MiniLM-L6-v2"
+            MODEL_NAME,
+            device="cpu",
         )
 
         self.documents = []
@@ -29,18 +35,36 @@ class KnowledgeRetriever:
                 }
             )
 
-        texts = [document["text"] for document in self.documents]
+        if not self.documents:
+            raise RuntimeError(
+                f"No knowledge documents found in {KNOWLEDGE_DIR}"
+            )
+
+        texts = [
+            document["text"]
+            for document in self.documents
+        ]
 
         self.embeddings = self.model.encode(
             texts,
+            batch_size=1,
+            show_progress_bar=False,
+            convert_to_numpy=True,
             normalize_embeddings=True,
+        ).astype(np.float32)
+
+        print(
+            f"Loaded {len(self.documents)} knowledge documents."
         )
 
     def search(self, query: str, top_k: int = 3):
         query_embedding = self.model.encode(
             [query],
+            batch_size=1,
+            show_progress_bar=False,
+            convert_to_numpy=True,
             normalize_embeddings=True,
-        )
+        ).astype(np.float32)
 
         scores = cosine_similarity(
             query_embedding,
