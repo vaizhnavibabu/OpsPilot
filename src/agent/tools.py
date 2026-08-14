@@ -29,4 +29,4 @@ def classify_intent(ticket_text: str):
 
 
 def retrieve_policy(ticket_text: str):
-    return retriever.search(ticket_text, top_k=3)
+    return retriever.search(ticket_text)

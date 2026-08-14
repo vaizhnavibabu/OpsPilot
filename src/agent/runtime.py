@@ -8,6 +8,9 @@ from src.agent.state import CaseState
 def run_ops_pilot(
     ticket_id: str,
     ticket_text: str,
+    disable_critic: bool = False,
+    disable_retrieval: bool = False,
+    use_keyword_search: bool = False,
 ) -> CaseState:
 
     state = CaseState(
@@ -22,7 +25,11 @@ def run_ops_pilot(
         }
     )
 
-    state = run_planner(state)
+    state = run_planner(
+        state,
+        disable_retrieval=disable_retrieval,
+        use_keyword_search=use_keyword_search,
+    )
 
     state.trace.append(
         {
@@ -41,7 +48,11 @@ def run_ops_pilot(
         }
     )
 
-    state = run_critic(state)
+    if disable_critic:
+        state.critic_status = "PASS"
+        state.critic_reason = "Critic disabled for evaluation ablation."
+    else:
+        state = run_critic(state)
 
     state.trace.append(
         {

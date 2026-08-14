@@ -1,14 +1,14 @@
 from src.agent.state import CaseState
 
 
-HIGH_RISK_THRESHOLD = 0.70
+from src.agent.config import settings
 
 
 def apply_hitl_policy(state: CaseState) -> CaseState:
 
     if (
         state.escalation_probability is not None
-        and state.escalation_probability >= HIGH_RISK_THRESHOLD
+        and state.escalation_probability >= settings.escalation_threshold
     ):
         state.hitl_required = True
         state.final_route = "HITL_REQUIRED"

@@ -6,7 +6,11 @@ from src.agent.tools import (
 )
 
 
-def run_planner(state: CaseState) -> CaseState:
+def run_planner(
+    state: CaseState,
+    disable_retrieval: bool = False,
+    use_keyword_search: bool = False,
+) -> CaseState:
 
     escalation_result = classify_escalation(
         state.ticket_text
@@ -24,8 +28,16 @@ def run_planner(state: CaseState) -> CaseState:
     state.intent = intent_result["intent"]
     state.intent_confidence = intent_result["confidence"]
 
-    state.retrieved_documents = retrieve_policy(
-        state.ticket_text
-    )
+    if disable_retrieval:
+        state.retrieved_documents = []
+    elif use_keyword_search:
+        from src.agent.tools import retriever
+        state.retrieved_documents = retriever.search_keyword(
+            state.ticket_text
+        )
+    else:
+        state.retrieved_documents = retrieve_policy(
+            state.ticket_text
+        )
 
     return state
