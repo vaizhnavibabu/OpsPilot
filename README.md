@@ -108,7 +108,7 @@ You can score a single ticket using the main application entrypoint.
 ```
 *Expected Output:* Intent `refund`, Route `HITL_REQUIRED`.
 
----
+--- 
 
 ## 5. Configuration Settings
 
